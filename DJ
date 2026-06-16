@@ -1,0 +1,27 @@
+import pandas as pd
+import numpy as np
+
+df_raw = pd.read_csv("BDDenemdu_personas_2025_anual.csv",
+                     encoding="utf-8-sig",
+                     sep=";",
+                     decimal=",",
+                     low_memory=False)
+
+# Verificar columnas candidatas para etnia y sexo
+print("=== Valores únicos de p04 (posible etnia) ===")
+print(df_raw["p04"].value_counts().sort_index())
+
+print("\n=== Valores únicos de p02 (posible sexo) ===")
+print(df_raw["p02"].value_counts().sort_index())
+
+print("\n=== Valores únicos de p05a (revisar) ===")
+print(df_raw["p05a"].value_counts().sort_index())
+
+print("\n=== Valores únicos de p05b (revisar) ===")
+print(df_raw["p05b"].value_counts().sort_index())
+
+# Buscar columna de etnia/autoidentificación
+# En ENEMDU suele ser la pregunta de autoidentificación étnica
+for col in ["p15", "p15aa", "p15ab"]:
+    print(f"\n=== {col} ===")
+    print(df_raw[col].value_counts().sort_index().head(10))
